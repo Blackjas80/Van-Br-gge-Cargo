@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Van-Brügge Cargo – Wenn Transport auf Stil trifft</title>
+<meta name="description" content="Van-Brügge Cargo – virtuelle Spedition für Euro Truck Simulator 2 (HaulMP). Schnell. Zuverlässig. Stilvoll unterwegs.">
+<style>
+:root{
+  --bg:#0e1013; --bg2:#151920; --card:#1a1f27; --line:#2a313c;
+  --red:#d2202f; --red2:#a8141f; --white:#f4f5f7; --muted:#9aa4b2;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+
+/* Header */
+header{position:sticky;top:0;z-index:50;background:rgba(14,16,19,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.brand img{height:46px;width:46px;object-fit:contain;background:#fff;border-radius:50%;padding:2px}
+.brand span small{display:block;font-size:.65rem;color:var(--red);letter-spacing:.3em}
+nav ul{display:flex;gap:26px;list-style:none}
+nav a{font-size:.9rem;color:var(--muted);transition:.2s}
+nav a:hover{color:#fff}
+.btn{display:inline-block;background:var(--red);color:#fff;padding:12px 26px;border-radius:6px;font-weight:700;letter-spacing:.03em;transition:.2s;border:2px solid var(--red)}
+.btn:hover{background:var(--red2);border-color:var(--red2);transform:translateY(-2px)}
+.btn.ghost{background:transparent;border-color:#fff}
+.btn.ghost:hover{background:#fff;color:#000}
+.menu-btn{display:none;background:none;border:0;color:#fff;font-size:1.8rem;cursor:pointer}
+
+/* Hero */
+.hero{position:relative;min-height:88vh;display:flex;align-items:center;overflow:hidden;
+  background:linear-gradient(135deg,#2a0a0e,#0e1013 60%)}
+.hero::before{content:"";position:absolute;inset:0;background:url("images/truck-3.jpg") center/cover no-repeat;opacity:.55}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,16,19,.95) 15%,rgba(14,16,19,.35) 70%,rgba(14,16,19,.8))}
+.hero .wrap{position:relative;z-index:2}
+.tag{display:inline-block;border:1px solid var(--red);color:var(--red);padding:4px 14px;border-radius:99px;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:22px}
+.hero h1{font-size:clamp(2.4rem,6vw,4.8rem);line-height:1.05;font-weight:900;text-transform:uppercase;max-width:760px}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero p{max-width:560px;margin:22px 0 34px;color:#d5dae1;font-size:1.1rem}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+
+/* Stats */
+.stats{background:var(--red);}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);text-align:center}
+.stat{padding:26px 10px;border-right:1px solid rgba(255,255,255,.25)}
+.stat:last-child{border:0}
+.stat b{display:block;font-size:1.9rem;font-weight:900}
+.stat span{font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;opacity:.9}
+
+/* Sections */
+section{padding:90px 0}
+.alt{background:var(--bg2)}
+.kicker{color:var(--red);font-weight:700;letter-spacing:.25em;text-transform:uppercase;font-size:.8rem}
+h2{font-size:clamp(1.8rem,4vw,2.8rem);text-transform:uppercase;font-weight:900;margin:8px 0 18px}
+.lead{color:var(--muted);max-width:640px}
+
+.about{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
+.about img.photo{border-radius:10px;border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.about p{color:#cfd4db;margin-bottom:16px}
+
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:28px;transition:.25s}
+.card:hover{border-color:var(--red);transform:translateY(-4px)}
+.card .ic{font-size:1.8rem;margin-bottom:10px}
+.card h3{margin-bottom:6px;font-size:1.1rem}
+.card p{color:var(--muted);font-size:.95rem}
+
+/* Gallery */
+.gallery{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:40px}
+.gallery figure{position:relative;overflow:hidden;border-radius:10px;border:1px solid var(--line);background:var(--card);min-height:200px}
+.gallery figure:nth-child(1){grid-column:span 4;min-height:360px}
+.gallery figure:nth-child(2){grid-column:span 2}
+.gallery figure:nth-child(3){grid-column:span 2}
+.gallery figure:nth-child(4){grid-column:span 4}
+.gallery img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;transition:transform .5s}
+.gallery figure:hover img{transform:scale(1.06)}
+.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 12px;font-size:.85rem;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+
+/* Team */
+.team{display:flex;gap:22px;flex-wrap:wrap;margin-top:40px}
+.member{display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 26px}
+.avatar{width:56px;height:56px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-weight:900;font-size:1.3rem}
+.member small{color:var(--red);text-transform:uppercase;letter-spacing:.15em;font-size:.72rem;font-weight:700}
+.member.open{border-style:dashed;color:var(--muted)}
+.member.open .avatar{background:transparent;border:2px dashed var(--muted);color:var(--muted)}
+
+/* Join */
+.join{text-align:center;background:linear-gradient(135deg,var(--red2),#5b0c13)}
+.join h2{margin-top:0}
+.join p{max-width:620px;margin:0 auto 30px;color:#ffe4e6}
+.join ul{list-style:none;display:inline-block;text-align:left;margin-bottom:32px}
+.join li::before{content:"✔ ";font-weight:900}
+.join .btn{background:#fff;color:var(--red2);border-color:#fff}
+.join .btn:hover{background:#000;color:#fff;border-color:#000}
+
+footer{background:#08090b;border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-size:.88rem}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer a:hover{color:#fff}
+
+@media(max-width:860px){
+  .menu-btn{display:block}
+  nav ul{display:none;position:absolute;top:70px;left:0;right:0;flex-direction:column;background:var(--bg);padding:20px;gap:16px;border-bottom:1px solid var(--line)}
+  nav ul.open{display:flex}
+  .about,.features{grid-template-columns:1fr}
+  .stats .wrap{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(2){border-right:0}
+  .gallery{grid-template-columns:1fr}
+  .gallery figure,.gallery figure:nth-child(n){grid-column:auto;min-height:230px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="brand">
+      <img src="images/logo.png" alt="Van-Brügge Cargo Emblem" onerror="this.style.display='none'">
+      <span>Van-Brügge<small>CARGO</small></span>
+    </a>
+    <nav>
+      <ul id="menu">
+        <li><a href="#ueber-uns">Über uns</a></li>
+        <li><a href="#fuhrpark">Fuhrpark</a></li>
+        <li><a href="#team">Team</a></li>
+        <li><a href="#beitreten">Beitreten</a></li>
+      </ul>
+    </nav>
+    <a class="btn" href="https://vtc.haulmp.com/VBCcargo" target="_blank" rel="noopener">HaulMP-Profil</a>
+    <button class="menu-btn" aria-label="Menü" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <span class="tag">Virtuelle Spedition · ETS2 · HaulMP</span>
+      <h1>Wenn Transport <em>auf Stil</em> trifft.</h1>
+      <p>Schnell. Zuverlässig. Stilvoll unterwegs. Pünktlichkeit und Professionalität im unverwechselbaren niederländischen Look – auf Europas Straßen.</p>
+      <div class="cta">
+        <a class="btn" href="#beitreten">Jetzt bewerben</a>
+        <a class="btn ghost" href="#fuhrpark">Unseren Fuhrpark ansehen</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="wrap">
+      <div class="stat"><b>Deutschland</b><span>Standort</span></div>
+      <div class="stat"><b>ETS2</b><span>Euro Truck Simulator 2</span></div>
+      <div class="stat"><b>Scania</b><span>Unser Markenzeichen</span></div>
+      <div class="stat"><b>Offen</b><span>Wir suchen Fahrer</span></div>
+    </div>
+  </div>
+
+  <section id="ueber-uns">
+    <div class="wrap about">
+      <div>
+        <div class="kicker">Über uns</div>
+        <h2>Van-Brügge Cargo</h2>
+        <p>Van-Brügge Cargo steht für schnelle, zuverlässige Lieferungen und erstklassigen Transport. Wir verbinden Pünktlichkeit und Professionalität mit einem unverwechselbaren niederländischen Look.</p>
+        <p>Unsere LKWs sind nicht nur Transportmittel, sondern echte Hingucker auf Europas Straßen. Mit viel Liebe zum Detail, einem gepflegten Fuhrpark und unserem charakteristischen Holland-Style bringen wir jede Lieferung sicher und stilvoll ans Ziel.</p>
+        <p><strong>Van-Brügge Cargo – Wenn Transport auf Stil trifft.</strong></p>
+      </div>
+      <img class="photo" src="images/truck-1.jpg" alt="Zwei Scania-Trucks im Hafen von Van-Brügge Cargo">
+    </div>
+    <div class="wrap features">
+      <div class="card"><div class="ic">⏱️</div><h3>Pünktlich</h3><p>Jede Tour wird geplant und sauber gefahren – Termine sind für uns Ehrensache.</p></div>
+      <div class="card"><div class="ic">🛡️</div><h3>Zuverlässig</h3><p>Fracht sicher ans Ziel: ohne Schäden, mit Respekt vor Straße und Mitfahrern.</p></div>
+      <div class="card"><div class="ic">✨</div><h3>Stilvoll</h3><p>Rot-weißes Design, Lichterpracht und Holland-Style: wir fallen auf – im besten Sinne.</p></div>
+    </div>
+  </section>
+
+  <section id="fuhrpark" class="alt">
+    <div class="wrap">
+      <div class="kicker">Fuhrpark</div>
+      <h2>Echte Hingucker</h2>
+      <p class="lead">Rot, weiß, Chrom und jede Menge Licht – unsere Scania-Gespanne im Firmendesign.</p>
+      <div class="gallery">
+        <figure><img src="images/truck-1.jpg" alt="Zwei Scania im Hafen bei Dämmerung"><figcaption>Im Hafen bei Dämmerung</figcaption></figure>
+        <figure><img src="images/truck-2.jpg" alt="Zwei Scania von vorne"><figcaption>Doppelt hält besser</figcaption></figure>
+        <figure><img src="images/truck-3.jpg" alt="Scania mit Auflieger an der Laderampe"><figcaption>An der Laderampe</figcaption></figure>
+        <figure><img src="images/truck-3.jpg" alt="Scania bei Sonnenuntergang" style="object-position:right center"><figcaption>Abendstimmung auf dem Hof</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="team">
+    <div class="wrap">
+      <div class="kicker">Team</div>
+      <h2>Unsere Fahrer</h2>
+      <p class="lead">Wir fangen klein an – und wachsen mit dir.</p>
+      <div class="team">
+        <div class="member"><div class="avatar">B</div><div><small>Company Director</small><div><strong>BlackJas80</strong></div></div></div>
+        <div class="member open"><div class="avatar">?</div><div><small>Offen</small><div>Dein Platz im Team</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="beitreten" class="join">
+    <div class="wrap">
+      <div class="kicker" style="color:#fff">Beitreten</div>
+      <h2>Fahr mit uns!</h2>
+      <p>Van-Brügge Cargo sucht Fahrer. Bewirb dich über HaulMP und werde Teil unserer Spedition.</p>
+      <ul>
+        <li>Euro Truck Simulator 2 mit Multiplayer (HaulMP)</li>
+        <li>Freundlicher, respektvoller Umgang</li>
+        <li>Spaß am Fahren und am schönen Truck-Look</li>
+      </ul><br>
+      <a class="btn" href="https://vtc.haulmp.com/VBCcargo" target="_blank" rel="noopener">Zur Bewerbung bei HaulMP</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© <span id="y"></span> Van-Brügge Cargo · Virtuelle Spedition in Euro Truck Simulator 2</div>
+    <div><a href="https://vtc.haulmp.com/VBCcargo" target="_blank" rel="noopener">HaulMP-Profil</a></div>
+  </div>
+  <div class="wrap" style="margin-top:10px;font-size:.78rem">Fan-Projekt, nicht mit SCS Software oder Scania verbunden. Alle Marken gehören ihren jeweiligen Eigentümern.</div>
+</footer>
+
+<script>
+document.getElementById('y').textContent = new Date().getFullYear();
+document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>document.getElementById('menu').classList.remove('open')));
+</script>
+</body>
+</html>
